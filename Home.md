@@ -13,6 +13,7 @@
 - [DIKW Pyramid Abstraction](#dikw-pyramid-abstraction)
 - [Project Management](#project-management)
 - [RTOS Advanced Libraries](#rtos-advanced-libraries)
+- [Team Member Roles](#team-member-roles)
 
 ## Project and Scenario Description
 todo
@@ -39,4 +40,7 @@ todo
 todo
 
 ## RTOS Advanced Libraries
+todo
+
+## Team Member Roles
 todo
