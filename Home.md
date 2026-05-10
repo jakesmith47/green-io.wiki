@@ -28,10 +28,37 @@ The benefit of this architecture is that it avoids the need for an expensive and
 ![Hardware Diagram](https://github.com/jakesmith47/green-io/wiki/images/hardware-diagram.png?raw=true)
 
 ## Top-Level Software Flowchart
-todo
+![Software Flowchart](https://github.com/jakesmith47/green-io/wiki/images/software-flow-chart.png?raw=true)
 
 ## Sensor Integration
-todo
+### ESP32-CAM Image Sensor
+The first sensor used is the ESP32-CAM image sensor, which is used to detect the tracking using lightweight colour based image processing. The camera node processes each frame locally and outputs an estimated 2D position of the wand as well as a timestamp. 
+
+The camera will be placed above looking down at the tracking wand, using the table as a background. This will increase the reliability of the image processing algorithm.
+
+**Required sensor Data:**
+* 2D wand position in pixel coordinates: (x_pixel, y_pixel)
+* Timestamp of image capture
+* Detection confidence/number of pixels
+
+**Purpose:**
+* Periodically provide tracking wand's 2D position to update the Kalman filter
+
+### Seeed Studio XIAO nRF52840 Sense **IMU**
+The second sensor used is an inertial measurement unit (IMU) fitted to the Seeed Studio XIAO nRF52840 Sense. The acceleration information from this sensor is used to provide short-term motion information for the Kalman filter.
+
+The tracking wand will be held in a known consistent orientation relative to the camera and will not be rotated. That way the tracked node knows how to convert the acceleration data from the wand's reference frame into the camera's reference frame.
+
+As the camera is placed above the tracking wand, acceleration in the up/down direction can be ignored. This is favourable as this axis has gravity acting on it. Using this geometry allows gravity to be ignored instead of having to be compensated for.
+
+
+**Required sensor Data:**
+* 2D wand's acceleration in the plane normal parallel to the camera's sensor.
+* Timestamp of acceleration
+* Optional: Gyroscope data to detect if wand has been rotated
+
+**Purpose**
+* The constant stream of acceleration data is used in the Kalman estimate phase between camera frames to provide a smoother estimation of the wands position.
 
 ## Wireless Network Communication
 todo
