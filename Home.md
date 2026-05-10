@@ -151,7 +151,11 @@ All the data rates are within the limits of the communications protocols used.
 
 
 ## Algorithms
-todo
+TODO: WRITE ABOUT EACH
+1. Colour-based image segmentation
+2. Centroid estimation
+3. Kalman filtering / sensor fusion
+4. Inverse kinematics for the 2-link arm
 
 ## DIKW Pyramid Abstraction
 ![Software Flowchart](https://github.com/jakesmith47/green-io/wiki/images/dikw-pyramid.png?raw=true)
