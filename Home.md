@@ -53,7 +53,7 @@ As the camera is placed above the tracking wand, acceleration in the up/down dir
 
 
 **Required sensor Data:**
-* 2D wand's acceleration in the plane normal parallel to the camera's sensor.
+* 2D wand's acceleration in the plane normal parallel to the camera's sensor: (a_x, a_y).
 * Timestamp of acceleration
 * Optional: Gyroscope data to detect if wand has been rotated
 
@@ -61,7 +61,94 @@ As the camera is placed above the tracking wand, acceleration in the up/down dir
 * The constant stream of acceleration data is used in the Kalman estimate phase between camera frames to provide a smoother estimation of the wands position.
 
 ## Wireless Network Communication
-todo
+The system uses a star network topology based on Bluetooth Low Energy. The base node acts as the central coordinator, while the camera, tracked and servo controller nodes operate as peripheral devices. Each peripheral exposes a Nordic UART Service connection, allowing structed sensor data and servo commands to be transmitted using BLE GATT notifications or writes. 
+
+A USB UART connection from the base node to a PC is used for a web dashboard visualisation as well as for debugging. 
+
+
+### Message Formats and Estimated Required Data Rates:
+The messages will be formatted as Comma Separated Variables, allowing easy parsing at the receiving end. Each Message will begin with an identifier to show what information the packet contains, then a timestamp, followed by the information.
+
+**Tracked Node-> Base Node:**
+`IMU,<timestamp_ms>,<ax>,<ay>`
+
+ax/ay is the in-plane acceleration from the IMU in mm/(s^2).
+
+Data rate estimation:
+"IMU" -> 3 bytes; 
+timestamp_ms -> 4 bytes;
+ax -> 2 bytes;
+ay -> 2 bytes;
+
+Total 11 bytes per transmission. The accelerometer should provide a fast stream of information as its purpose is to provide data between camera frames. Say an update rate of 50Hz:
+
+**Data Rate = 50 * 11 * 8 = 4.4 kbit/s**
+
+**Camera Node -> Base Node**
+`CAM,<timestamp_ms>,<x_px>,<y_px>,<confidence>`
+
+
+x_px/y_px is the detected position (measured in pixels) of the tracked node in the camera's reference frame.
+
+confidence is a score of how strong measurement was. Can be calculated by (no. pixels averaged to find position)/(A calibrated value that represents the number of pixels seen in a 'good' measurement)
+
+
+Data rate estimation:
+"CAM" -> 3 bytes; 
+timestamp_ms -> 4 bytes;
+x_px-> 2 bytes;
+y_px-> 2 bytes;
+confidence -> 2 bytes;
+
+Total 13 bytes per transmission. The camera node is limited by the time it takes to process each frame. For a conservative estimate say the update rate is 10Hz:
+
+**Data Rate = 10 * 13 * 8 = 1.04 kbit/s**
+
+**Base Node-> Servo Control Node**
+`SRV,<timestamp_ms>,<x_filt>,<y_filt>`
+
+x/y is the estimated position (output of kalman filter) of the tracked node, in mm, in the camera's reference frame. 
+
+Data rate estimation:
+"SRV" -> 3 bytes; 
+timestamp_ms -> 4 bytes;
+x_filt-> 2 bytes;
+y_filt-> 2 bytes;
+
+Total 11 bytes per transmission. The servos should move every time there is a new position, which is limited by how fast the base node performs the Kalman filter prediction. This is limited by the how fast it receives updated accelerometer information. Assuming this is the slowest link, the servo control update rate should be at least equal to the IMU information update rate. 
+
+For 50 Hz:
+
+**Data Rate = 50 * 11 * 8 = 4.4 kbit/s**
+
+**Base -> PC**
+`CMP,<timestamp_ms>,<x_raw>,<y_raw>,<x_filt>,<y_filt>,<ax>,<ay>,<confidence>`
+
+x_raw/y_raw is the position of the tracked node, as estimated by the camera prior to the kalman filter, converted from pixels to mm.
+
+
+Data rate estimation:
+"CMP" -> 3 bytes; 
+timestamp_ms -> 4 bytes;
+x_raw-> 2 bytes;
+y_raw-> 2 bytes;
+x_filt-> 2 bytes;
+y_filt-> 2 bytes;
+ax-> 2 bytes;
+ay-> 2 bytes;
+confidence -> 2 bytes;
+
+Total 19 bytes per transmission. The PC should update as quickly as the Kalman Filter and the Servos so that the most recent information is displayed to the user.
+
+For 50hz:
+
+**Data Rate = 50 * 19 * 8 = 7.6 kbit/s**
+
+All the data rates are within the limits of the communications protocols used.
+
+### Message Protocol Diagram:
+![Message Protocol Diagram](https://github.com/jakesmith47/green-io/wiki/images/network-topology.png?raw=true)
+
 
 ## Algorithms
 todo
