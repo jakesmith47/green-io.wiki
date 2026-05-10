@@ -32,11 +32,11 @@ todo
 ## Algorithms
 todo
 
-# DIKW Pyramid Abstraction
+## DIKW Pyramid Abstraction
 todo
 
-# Project Management
+## Project Management
 todo
 
-# RTOS Advanced Libraries
+## RTOS Advanced Libraries
 todo
