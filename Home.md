@@ -25,7 +25,7 @@ The base node combines the camera position data and acceleration data using a Ka
 The benefit of this architecture is that it avoids the need for an expensive and complex PC-based vision system. Instead, the system uses lightweight, low-cost embedded devices to collect complementary sensor data and combine it into a stable position estimate for controlling the robotic arm.
 
 ## Hardware Architecture
-todo
+![Hardware Diagram](https://github.com/jakesmith47/green-io/blob/main/images/hardware-diagram.png?raw=true)
 
 ## Top-Level Software Flowchart
 todo
