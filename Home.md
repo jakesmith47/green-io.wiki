@@ -154,7 +154,7 @@ All the data rates are within the limits of the communications protocols used.
 todo
 
 ## DIKW Pyramid Abstraction
-todo
+![Software Flowchart](https://github.com/jakesmith47/green-io/wiki/images/dikw-pyramid.png?raw=true)
 
 ## Project Management
 todo
