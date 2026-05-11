@@ -201,7 +201,7 @@ todo
 1.	Thread Priorities and Preemption
 -	Deterministic scheduling with priority inheritance
 -	Ensures Kalman filter and other crucial tasks are prioritised
-2.	k_poll – Event Multiplexing
+2.	`k_poll` – Event Multiplexing
 -	Wait on multiple events in one thread
 -	Single control loop waits for camera packets, IMU packets, safety timers and servo feedback.
 3.	`k_msgq` – Message queues
