@@ -188,16 +188,21 @@ todo
 The following 5 KPIs define the measurable success criteria for the green-io project. Each KPI is directly tied to a core system requirement and provides concrete threshold for evaluation during the final demo. 
 
 **KPI 1: Wireless device communication** 
+
 All BLE/NUS connections in the network topology must operate reliably during live system operation. The ESP32-CAM, tracked node and servo controller must all maintain a stable connection to the base node. 
 
 **KPI 2: Algorithm Accuracy** 
+
 All four algorithms in the processing pipeline must perform within acceptable bounds during live operation. The colour-based image segmentation and centroid estimation must reliably detect the target object under normal lighting conditions with a detection confidence score above 0.7. The Kalman filter must produce an accurate filtered position estimate and the inverse kinematics must correctly convert the filtered 2D position into valid servo angles. 
 
 **KPI 3: Servo Movement Correctly Mirrors Target**
+
 The robotic arm must accurately replicate the 2D position of the tracking wand within the cameras field of view. Success is defined as the arms position reaching approximately the target position in a minimum of 5 distinct positions. 
 
 **KPI 4: Working Web Dashboard**
+
 The web dashboard must connect to the base node, parse incoming messages and update all panels in real time. The raw vs filtered comparison chart, 2D position tracker and system status panel must all reflect live system state accurately during the demo. 
 
 **KPI 5: Full End to End System Integration**
+
 The complete processing pipeline must operate simultaneously and correctly as an integrated system. All stages must function together continuously without requiring a restart or manual intervention. 
