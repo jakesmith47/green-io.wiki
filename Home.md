@@ -190,7 +190,7 @@ TODO: WRITE ABOUT EACH
 4. Inverse kinematics for the 2-link arm
 
 ## DIKW Pyramid Abstraction
-![Software Flowchart](https://github.com/jakesmith47/green-io/wiki/images/dikw-pyramid.png?raw=true)
+![Software Flowchart](https://github.com/jakesmith47/green-io/wiki/images/dikw-pyramid2.png?raw=true)
 
 The DIKW pyramid helps explain how raw sensor readings are transformed into robotic actions. At the data level, the system collects raw measurements such as IMU acceleration values, timestamps and raw camera images. These are converted into information by extracting usable elements for the control system. The knowledge layer details how the information is fused through Kalman filtering and colour recognition logic to give the system a coherent understanding of the operators motion. Finally the wisdom layer represents the purpose of the system to allow remote manipulation inside a hazardous laboratory environment, protecting the operator.
 
