@@ -18,12 +18,22 @@
 - [Deliverables and KPIs](#deliverables-and-kpis)
 
 ## Project and Scenario Description
-This project demonstrates a remotely controlled robotic arm. An operator controls the arm by moving a handheld tracking wand in front of a camera. The tracking wand has a brightly coloured surface for the camera to detect. The camera node, an ESP32-Cam, performs image processing to obtain an estimates 2d position of the tracking wand. Rather than sending a video stream or image frames to a computer to perform the image processing, the camera node itself does lightweight image processing and outputs just the position at a timestamp. This reduces system cost and complexity because the system does not require a dedicated PC. However, because the ESP32-Cam is much less powerful than a computer, the image processing rate is limited. As a result the measured position of the wand is only updated periodically rather than continuously.
-
-To improve the motion estimates between camera updates, the tracking want also contains a Seed XIAO nRF52840. This device acts as the tracked node and transmits acceleration data to the base node over Bluetooth. While the camera provides absolute position measurements, the accelerometer provides information about how the wand is moving between those measurements.
-
+This project demonstrates an embedded system for remotely controlling a robotic arm in environments where direct human interaction is unsafe, such as laboratories handling corrosive chemicals, toxic compounds, or biohazardous materials.
+An operator stands safely outside the containment area and controls the robotic arm using a tracking wand with a brightly coloured surface which is observed by an ESP32 CAM positioned outside the hazardous zone. Rather than sending a video stream or image frames to a computer to perform the image processing, the ESP32 CAM performs lightweight onboard image processing to extract only the 2D position of the operator’s wand.
+•	This eliminates the need for a dedicated computer
+•	Reduces system cost and complexity
+•	Minimises data bandwidth
+•	Keeps all electronics outside the hazardous enclosure
+Because the ESP32 CAM has limited processing power, its vision updates are periodic, not continuous.
+To improve the motion estimates between camera updates, the tracking wand contains a Seeed XIAO nRF52840 with an onboard accelerometer. This device acts as the tracked node and transmits acceleration data to the base node over Bluetooth. While the camera provides absolute position measurements, the accelerometer provides information about how the wand is moving between those measurements.
 The base node combines the camera position data and acceleration data using a Kalman filter. The Kalman filter uses the camera measurements to correct the estimated position, while the acceleration data helps predict how the target moves between camera updates. This produces a smoother and more reliable estimate of the wand’s position than either sensor could provide alone.
-
+The fused position estimate drives a robotic arm that can perform delicate laboratory tasks such as:
+•	Picking up and placing chemical vials
+•	Transferring samples between containers
+•	Opening, rotating, or sealing vessels
+•	Operating pipettes, valves, or dispensers
+•	Handling and disposing of hazardous waste
+The operator may therefore remain physically separated from dangerous materials while still achieving intuitive, fine-grained control.
 The benefit of this architecture is that it avoids the need for an expensive and complex PC-based vision system. Instead, the system uses lightweight, low-cost embedded devices to collect complementary sensor data and combine it into a stable position estimate for controlling the robotic arm.
 
 ## Hardware Architecture
