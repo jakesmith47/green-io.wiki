@@ -9,18 +9,37 @@
 - [Top-Level Software Flowchart](#top-level-software-flowchart)
 - [Sensor Integration](#sensor-integration)
 - [Wireless Network Communication](#wireless-network-communication)
+- [Dashboard Design](#dashboard-design)
 - [Algorithms](#algorithms)
 - [DIKW Pyramid Abstraction](#dikw-pyramid-abstraction)
 - [Project Management](#project-management)
 - [RTOS Advanced Libraries](#rtos-advanced-libraries)
 - [Team Member Roles](#team-member-roles)
+- [Deliverables and KPIs](#deliverables-and-kpis)
 
 ## Project and Scenario Description
-This project demonstrates a remotely controlled robotic arm. An operator controls the arm by moving a handheld tracking wand in front of a camera. The tracking wand has a brightly coloured surface for the camera to detect. The camera node, an ESP32-Cam, performs image processing to obtain an estimates 2d position of the tracking wand. Rather than sending a video stream or image frames to a computer to perform the image processing, the camera node itself does lightweight image processing and outputs just the position at a timestamp. This reduces system cost and complexity because the system does not require a dedicated PC. However, because the ESP32-Cam is much less powerful than a computer, the image processing rate is limited. As a result the measured position of the wand is only updated periodically rather than continuously.
+This project demonstrates an embedded system for remotely controlling a robotic arm in environments where direct human interaction is unsafe, such as laboratories handling corrosive chemicals, toxic compounds, or biohazardous materials.
 
-To improve the motion estimates between camera updates, the tracking want also contains a Seed XIAO nRF52840. This device acts as the tracked node and transmits acceleration data to the base node over Bluetooth. While the camera provides absolute position measurements, the accelerometer provides information about how the wand is moving between those measurements.
+An operator stands safely outside the containment area and controls the robotic arm using a tracking wand with a brightly coloured surface which is observed by an ESP32 CAM positioned outside the hazardous zone. Rather than sending a video stream or image frames to a computer to perform the image processing, the ESP32 CAM performs lightweight onboard image processing to extract only the 2D position of the operator’s wand.
+* This eliminates the need for a dedicated computer
+* Reduces system cost and complexity
+* Minimises data bandwidth
+* Keeps all electronics outside the hazardous enclosure
+
+Because the ESP32 CAM has limited processing power, its vision updates are periodic, not continuous.
+
+To improve the motion estimates between camera updates, the tracking wand contains a Seeed XIAO nRF52840 with an onboard accelerometer. This device acts as the tracked node and transmits acceleration data to the base node over Bluetooth. While the camera provides absolute position measurements, the accelerometer provides information about how the wand is moving between those measurements.
 
 The base node combines the camera position data and acceleration data using a Kalman filter. The Kalman filter uses the camera measurements to correct the estimated position, while the acceleration data helps predict how the target moves between camera updates. This produces a smoother and more reliable estimate of the wand’s position than either sensor could provide alone.
+
+The fused position estimate drives a robotic arm that can perform delicate laboratory tasks such as:
+* Picking up and placing chemical vials
+* Transferring samples between containers
+* Opening, rotating, or sealing vessels
+* Operating pipettes, valves, or dispensers
+* Handling and disposing of hazardous waste
+
+The operator may therefore remain physically separated from dangerous materials while still achieving intuitive, fine-grained control.
 
 The benefit of this architecture is that it avoids the need for an expensive and complex PC-based vision system. Instead, the system uses lightweight, low-cost embedded devices to collect complementary sensor data and combine it into a stable position estimate for controlling the robotic arm.
 
@@ -53,7 +72,7 @@ As the camera is placed above the tracking wand, acceleration in the up/down dir
 
 
 **Required sensor Data:**
-* 2D wand's acceleration in the plane normal parallel to the camera's sensor.
+* 2D wand's acceleration in the plane normal parallel to the camera's sensor: (a_x, a_y).
 * Timestamp of acceleration
 * Optional: Gyroscope data to detect if wand has been rotated
 
@@ -61,19 +80,189 @@ As the camera is placed above the tracking wand, acceleration in the up/down dir
 * The constant stream of acceleration data is used in the Kalman estimate phase between camera frames to provide a smoother estimation of the wands position.
 
 ## Wireless Network Communication
-todo
+The system uses a star network topology based on Bluetooth Low Energy. The base node acts as the central coordinator, while the camera, tracked and servo controller nodes operate as peripheral devices. Each peripheral exposes a Nordic UART Service connection, allowing structed sensor data and servo commands to be transmitted using BLE GATT notifications or writes. 
+
+A USB UART connection from the base node to a PC is used for a web dashboard visualisation as well as for debugging. 
+
+
+### Message Formats and Estimated Required Data Rates:
+The messages will be formatted as Comma Separated Variables, allowing easy parsing at the receiving end. Each Message will begin with an identifier to show what information the packet contains, then a timestamp, followed by the information.
+
+**Tracked Node-> Base Node:**
+`IMU,<timestamp_ms>,<ax>,<ay>`
+
+ax/ay is the in-plane acceleration from the IMU in mm/(s^2).
+
+Data rate estimation:
+"IMU" -> 3 bytes; 
+timestamp_ms -> 4 bytes;
+ax -> 2 bytes;
+ay -> 2 bytes;
+
+Total 11 bytes per transmission. The accelerometer should provide a fast stream of information as its purpose is to provide data between camera frames. Say an update rate of 50Hz:
+
+**Data Rate = 50 * 11 * 8 = 4.4 kbit/s**
+
+**Camera Node -> Base Node**
+`CAM,<timestamp_ms>,<x_px>,<y_px>,<confidence>`
+
+
+x_px/y_px is the detected position (measured in pixels) of the tracked node in the camera's reference frame.
+
+confidence is a score of how strong measurement was. Can be calculated by (no. pixels averaged to find position)/(A calibrated value that represents the number of pixels seen in a 'good' measurement)
+
+
+Data rate estimation:
+"CAM" -> 3 bytes; 
+timestamp_ms -> 4 bytes;
+x_px-> 2 bytes;
+y_px-> 2 bytes;
+confidence -> 2 bytes;
+
+Total 13 bytes per transmission. The camera node is limited by the time it takes to process each frame. For a conservative estimate say the update rate is 10Hz:
+
+**Data Rate = 10 * 13 * 8 = 1.04 kbit/s**
+
+**Base Node-> Servo Control Node**
+`SRV,<timestamp_ms>,<x_filt>,<y_filt>`
+
+x_filt/y_filt is the estimated position (output of kalman filter) of the tracked node, in mm, in the camera's reference frame. 
+
+Data rate estimation:
+"SRV" -> 3 bytes; 
+timestamp_ms -> 4 bytes;
+x_filt-> 2 bytes;
+y_filt-> 2 bytes;
+
+Total 11 bytes per transmission. The servos should move every time there is a new position, which is limited by how fast the base node performs the Kalman filter prediction. This is limited by the how fast it receives updated accelerometer information. Assuming this is the slowest link, the servo control update rate should be at least equal to the IMU information update rate. 
+
+For 50 Hz:
+
+**Data Rate = 50 * 11 * 8 = 4.4 kbit/s**
+
+**Base -> PC**
+`CMP,<timestamp_ms>,<x_raw>,<y_raw>,<x_filt>,<y_filt>,<ax>,<ay>,<confidence>`
+
+x_raw/y_raw is the position of the tracked node, as estimated by the camera prior to the kalman filter, converted from pixels to mm.
+
+
+Data rate estimation:
+"CMP" -> 3 bytes; 
+timestamp_ms -> 4 bytes;
+x_raw-> 2 bytes;
+y_raw-> 2 bytes;
+x_filt-> 2 bytes;
+y_filt-> 2 bytes;
+ax-> 2 bytes;
+ay-> 2 bytes;
+confidence -> 2 bytes;
+
+Total 19 bytes per transmission. The PC should update as quickly as the Kalman Filter and the Servos so that the most recent information is displayed to the user.
+
+For 50hz:
+
+**Data Rate = 50 * 19 * 8 = 7.6 kbit/s**
+
+All the data rates are within the limits of the communications protocols used.
+
+### Message Protocol Diagram:
+![Message Protocol Diagram](https://github.com/jakesmith47/green-io/wiki/images/network-topology.png?raw=true)
+
+## Dashboard Design 
+
+The web dashboard provides a real time monitoring system and visualisation interface for the tracking system, accessible from any browser on localhost. It will display the live arm position, a raw vs filtered position comparison, a motion heatmap, and a system health status for all devices. The dashboard will be implemented as a lightweight custom web application rather than a third party platform. 
+
+The ESP32-CAM performs local image processing and transmits detected positions over Bluetooth LE using NUS to the base node. After the base node applies the filtering, a CSV message will be formatted and sent over to the GUI via USB UART. A Node.js server reads the serial port, parses incoming messages and pushes updates to the browser through WebSocket. 
+
+```
+Base Node -> USB UART (CSV) -> Node.js -> WebSocket (JSON) -> Browser
+```
+**Example Dashboard**
+<img width="696" height="614" alt="Screenshot 2026-05-11 at 10 27 41 am" src="https://github.com/user-attachments/assets/24a92f3c-0f18-44a2-8570-d0159e92a602" />
+_Generated by Claude_
+
 
 ## Algorithms
-todo
+TODO: WRITE ABOUT EACH
+1. Colour-based image segmentation
+2. Centroid estimation
+3. Kalman filtering / sensor fusion
+4. Inverse kinematics for the 2-link arm
 
 ## DIKW Pyramid Abstraction
-todo
+![Software Flowchart](https://github.com/jakesmith47/green-io/wiki/images/dikw-pyramid.png?raw=true)
+
+The DIKW pyramid helps explain how raw sensor readings are transformed into robotic actions. At the data level, the system collects raw measurements such as IMU acceleration values, timestamps and raw camera images. These are converted into information by extracting usable elements for the control system. The knowledge layer details how the information is fused through Kalman filtering and colour recognition logic to give the system a coherent understanding of the operators motion. Finally the wisdom layer represents the purpose of the system to allow remote manipulation inside a hazardous laboratory environment, protecting the operator.
 
 ## Project Management
+<img width="840" height="438" alt="image" src="https://github.com/user-attachments/assets/0f53a7ec-1134-4815-aa24-9da17fa22ba2" />
+
 todo
 
 ## RTOS Advanced Libraries
-todo
+1.	Thread Priorities and Preemption
+-	Deterministic scheduling with priority inheritance
+-	Ensures Kalman filter and other crucial tasks are prioritised
+2.	`k_poll` – Event Multiplexing
+-	Wait on multiple events in one thread
+-	Single control loop waits for camera packets, IMU packets, safety timers and servo feedback.
+3.	`k_msgq` – Message queues
+-	Queues for passing small data structure between threads.
+-	Passing timestamps, x and y coordinates, IMU data and servo feedback between threads
+4.	`k_work` – Work queues
+-	Deferred or scheduled tasks outside interrupt context
+-	Used to smooth servo motion, create safety timeout actions and post-process sensor data
+5.	PWM Subsystem
+-	Hardware-abstracted PWM generation
+-	Used for stable servo pulse generation to ensure jitter free control even during heavy computation
+6.	Watchdog Timer (WDT)
+-	Hardware watchdog that resets system if errors occur
+-	Used to detect hangs in Kalman filter or control loop, force servos to safe neutral pose on reset
+7.	Logging Subsystem
+-	Structure asynchronous logging
+-	Used to debug camera recognition, track IMU timing and record safety events
+8.	SMF – State machine framework
+-	Hierarchical state machine
+-	Used to keep control logic clean and predictable
+9.	`k_mutex` – Mutexes
+-	Priority-inheritance mutex for shared data
+-	Used to protect shared structures such as Kalman filter state, servo target positions and state machine variables
+10.	`k_timer` – High Precision Timers
+-	Software timers with callbacks
+-	Used for camera timeout detection, IMU packet timeout and Kalman prediction steps
+11.	Bluetooth Subsystem
+-	BLE stack with GATT
+-	Used for low-latency IMU streaming
+
 
 ## Team Member Roles
-todo
+**Jake Smith** 
+
+My primary responsibilities in this project is creating the web dashboard and handling the USB UART pipeline that feeds data from the base node to the dashboard. I am also responsible for the tracked node which handles accelerometer data and acts as a Bluetooth LE peripheral to the base node. During this I will also be helping with the wireless communication between all of these devices as well as helping others create the drivers for peripherals. 
+
+**Nick Danka**
+
+My responsibility in this project is to design and implement the actuation component. This involves receiving position data to a mobile node and utilising an IK solver to generate servo angles in order for the robotic arm to reach the desired end effector location. It also involves ensuring synchronisation between the base node and actuator to achieve real-time control of the arm.
+
+## Deliverables and KPIs
+The following 5 KPIs define the measurable success criteria for the green-io project. Each KPI is directly tied to a core system requirement and provides concrete threshold for evaluation during the final demo. 
+
+**KPI 1: Wireless device communication** 
+
+All BLE/NUS connections in the network topology must operate reliably during live system operation. The ESP32-CAM, tracked node and servo controller must all maintain a stable connection to the base node. 
+
+**KPI 2: Algorithm Accuracy** 
+
+All four algorithms in the processing pipeline must perform within acceptable bounds during live operation. The colour-based image segmentation and centroid estimation must reliably detect the target object under normal lighting conditions with a detection confidence score above 0.7. The Kalman filter must produce an accurate filtered position estimate and the inverse kinematics must correctly convert the filtered 2D position into valid servo angles. 
+
+**KPI 3: Servo Movement Correctly Mirrors Target**
+
+The robotic arm must accurately replicate the 2D position of the tracking wand within the cameras field of view. Success is defined as the arms position reaching approximately the target position in a minimum of 5 distinct positions. 
+
+**KPI 4: Working Web Dashboard**
+
+The web dashboard must connect to the base node, parse incoming messages and update all panels in real time. The raw vs filtered comparison chart, 2D position tracker and system status panel must all reflect live system state accurately during the demo. 
+
+**KPI 5: Full End to End System Integration**
+
+The complete processing pipeline must operate simultaneously and correctly as an integrated system. All stages must function together continuously without requiring a restart or manual intervention. 
