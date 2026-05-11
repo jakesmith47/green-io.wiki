@@ -240,6 +240,10 @@ todo
 
 My primary responsibilities in this project is creating the web dashboard and handling the USB UART pipeline that feeds data from the base node to the dashboard. I am also responsible for the tracked node which handles accelerometer data and acts as a Bluetooth LE peripheral to the base node. During this I will also be helping with the wireless communication between all of these devices as well as helping others create the drivers for peripherals. 
 
+**Nick Danka**
+
+My responsibility in this project is to design and implement the actuation component. This involves receiving position data to a mobile node and utilising an IK solver to generate servo angles in order for the robotic arm to reach the desired end effector location. It also involves ensuring synchronisation between the base node and actuator to achieve real-time control of the arm.
+
 ## Deliverables and KPIs
 The following 5 KPIs define the measurable success criteria for the green-io project. Each KPI is directly tied to a core system requirement and provides concrete threshold for evaluation during the final demo. 
 
