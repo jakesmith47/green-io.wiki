@@ -15,7 +15,7 @@
 - [Project Management](#project-management)
 - [RTOS Advanced Libraries](#rtos-advanced-libraries)
 - [Team Member Roles](#team-member-roles)
-- [Deliverables and KPIs] (#deliverables-and-kpis)
+- [Deliverables and KPIs](#deliverables-and-kpis)
 
 ## Project and Scenario Description
 This project demonstrates a remotely controlled robotic arm. An operator controls the arm by moving a handheld tracking wand in front of a camera. The tracking wand has a brightly coloured surface for the camera to detect. The camera node, an ESP32-Cam, performs image processing to obtain an estimates 2d position of the tracking wand. Rather than sending a video stream or image frames to a computer to perform the image processing, the camera node itself does lightweight image processing and outputs just the position at a timestamp. This reduces system cost and complexity because the system does not require a dedicated PC. However, because the ESP32-Cam is much less powerful than a computer, the image processing rate is limited. As a result the measured position of the wand is only updated periodically rather than continuously.
