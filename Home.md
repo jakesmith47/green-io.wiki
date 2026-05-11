@@ -192,6 +192,8 @@ TODO: WRITE ABOUT EACH
 ## DIKW Pyramid Abstraction
 ![Software Flowchart](https://github.com/jakesmith47/green-io/wiki/images/dikw-pyramid.png?raw=true)
 
+The DIKW pyramid helps explain how raw sensor readings are transformed into robotic actions. At the data level, the system collects raw measurements such as IMU acceleration values, timestamps and raw camera images. These are converted into information by extracting usable elements for the control system. The knowledge layer details how the information is fused through Kalman filtering and colour recognition logic to give the system a coherent understanding of the operators motion. Finally the wisdom layer represents the purpose of the system to allow remote manipulation inside a hazardous laboratory environment, protecting the operator.
+
 ## Project Management
 <img width="840" height="438" alt="image" src="https://github.com/user-attachments/assets/0f53a7ec-1134-4815-aa24-9da17fa22ba2" />
 
