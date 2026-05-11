@@ -126,7 +126,7 @@ Total 13 bytes per transmission. The camera node is limited by the time it takes
 **Base Node-> Servo Control Node**
 `SRV,<timestamp_ms>,<x_filt>,<y_filt>`
 
-x/y is the estimated position (output of kalman filter) of the tracked node, in mm, in the camera's reference frame. 
+x_filt/y_filt is the estimated position (output of kalman filter) of the tracked node, in mm, in the camera's reference frame. 
 
 Data rate estimation:
 "SRV" -> 3 bytes; 
