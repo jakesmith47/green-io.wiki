@@ -176,7 +176,7 @@ TODO: WRITE ABOUT EACH
 ![Software Flowchart](https://github.com/jakesmith47/green-io/wiki/images/dikw-pyramid.png?raw=true)
 
 ## Project Management
-<img width="2518" height="1312" alt="image" src="https://github.com/user-attachments/assets/0f53a7ec-1134-4815-aa24-9da17fa22ba2" />
+<img width="840" height="438" alt="image" src="https://github.com/user-attachments/assets/0f53a7ec-1134-4815-aa24-9da17fa22ba2" />
 
 todo
 
