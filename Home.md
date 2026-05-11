@@ -181,7 +181,40 @@ TODO: WRITE ABOUT EACH
 todo
 
 ## RTOS Advanced Libraries
-todo
+1.	Thread Priorities and Preemption
+-	Deterministic scheduling with priority inheritance
+-	Ensures Kalman filter and other crucial tasks are prioritised
+2.	k_poll – Event Multiplexing
+-	Wait on multiple events in one thread
+-	Single control loop waits for camera packets, IMU packets, safety timers and servo feedback.
+3.	k_msgq – Message queues
+-	Queues for passing small data structure between threads.
+-	Passing timestamps, x and y coordinates, IMU data and servo feedback between threads
+4.	k_work – Work queues
+-	Deferred or scheduled tasks outside interrupt context
+-	Used to smooth servo motion, create safety timeout actions and post-process sensor data
+5.	PWM Subsystem
+-	Hardware-abstracted PWM generation
+-	Used for stable servo pulse generation to ensure jitter free control even during heavy computation
+6.	Watchdog Timer (WDT)
+-	Hardware watchdog that resets system if errors occur
+-	Used to detect hangs in Kalman filter or control loop, force servos to safe neutral pose on reset
+7.	Logging Subsystem
+-	Structure asynchronous logging
+-	Used to debug camera recognition, track IMU timing and record safety events
+8.	SMF – State machine framework
+-	Hierarchical state machine
+-	Used to keep control logic clean and predictable
+9.	k_mutex – Mutexes
+-	Priority-inheritance mutex for shared data
+-	Used to protect shared structures such as Kalman filter state, servo target positions and state machine variables
+10.	k_timer – High Precision Timers
+-	Software timers with callbacks
+-	Used for camera timeout detection, IMU packet timeout and Kalman prediction steps
+11.	Bluetooth Subsystem
+-	BLE stack with GATT
+-	Used for low-latency IMU streaming
+
 
 ## Team Member Roles
 **Jake Smith** 
