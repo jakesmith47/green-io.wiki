@@ -244,6 +244,10 @@ My primary responsibilities in this project is creating the web dashboard and ha
 
 My responsibility in this project is to design and implement the actuation component. This involves receiving position data to a mobile node and utilising an IK solver to generate servo angles in order for the robotic arm to reach the desired end effector location. It also involves ensuring synchronisation between the base node and actuator to achieve real-time control of the arm.
 
+**Jed Green**
+
+My responsibilities in this project are the Camera Node and base node Kalman filtering. For the camera node I will implement computer vision logic that will detect the position of the tracking wand, package and send that information to the base node. On the base node I will implement the kalman filter that will combine the accelerometer information with the camera's position information. On the base node I will implement communication pipelines to distribute the necessary information to other nodes such as the servo control node. 
+
 ## Deliverables and KPIs
 The following 5 KPIs define the measurable success criteria for the green-io project. Each KPI is directly tied to a core system requirement and provides concrete threshold for evaluation during the final demo. 
 
