@@ -199,5 +199,5 @@ The robotic arm must accurately replicate the 2D position of the tracking wand w
 **KPI 4: Working Web Dashboard**
 The web dashboard must connect to the base node, parse incoming messages and update all panels in real time. The raw vs filtered comparison chart, 2D position tracker and system status panel must all reflect live system state accurately during the demo. 
 
-**Full End to End System Integration**
+**KPI 5: Full End to End System Integration**
 The complete processing pipeline must operate simultaneously and correctly as an integrated system. All stages must function together continuously without requiring a restart or manual intervention. 
