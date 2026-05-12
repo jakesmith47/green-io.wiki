@@ -336,9 +336,9 @@ The DIKW pyramid helps explain how raw sensor readings are transformed into robo
 -	Used for low-latency IMU streaming
 5.	UART Protocol
 -	UART transmission protocol with structured messaging
--	Used to send data between nodes and computer
+-	Used to structure messages and send data between nodes and computer
 6.	CMSIS-DSP
--	Mathematics engine
+-	Mathematics engine with digital signal processing
 -	Highly optimised math engine for matrix manipulation, used for inverse and forward
 	kinematics of the robotic arm, as well as trajectory interpolation and PID control
 	loops
