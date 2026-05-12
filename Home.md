@@ -197,7 +197,9 @@ The DIKW pyramid helps explain how raw sensor readings are transformed into robo
 ## Project Management
 <img width="840" height="438" alt="image" src="https://github.com/user-attachments/assets/0f53a7ec-1134-4815-aa24-9da17fa22ba2" />
 
-todo
+|Team Member| Tasks|
+|---|---|
+|Jake|-Web Dashboard -Accelerometer Device|
 
 ## RTOS Advanced Libraries
 1.	Thread Priorities and Preemption
