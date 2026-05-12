@@ -67,11 +67,6 @@ https://www.altronics.com.au/p/z6334-dc-dc-buck-module-3-40v-input/?gad_source=1
 
 The stall current of the servos are 3A, and 6V input voltage. This is where the 36W power requirement comes from. 2x of the buck converters linked above would be sufficient. A 24V power supply capable of supply capable of providing 1.5A is required to provide power to the buck converters, these are very common.
 
-### Other
-A breadboard is required to mount the Seeed XIAO nRF52840 to the tracked node:
-https://core-electronics.com.au/170-tie-point-mini-white-solderless-breadboard.html?gad_source=1&gad_campaignid=17417005429&gbraid=0AAAAADlEpP6jhH0TcK6vtHxn6Y7tGWp5O&gclid=Cj0KCQjwh-HPBhCIARIsAC0p3ccEb22VbPt0FNV88u00mHaScfeHxNBIxVnIfRgKuCraMyGVJZUHgMAaAgLMEALw_wcB
-
-
 
 ## Top-Level Software Flowchart
 ![Software Flowchart](https://github.com/jakesmith47/green-io/wiki/images/software-flow-chart.png?raw=true)
