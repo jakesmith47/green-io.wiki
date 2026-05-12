@@ -326,7 +326,8 @@ The DIKW pyramid helps explain how raw sensor readings are transformed into robo
 -	Used for image capture and processing with the ESP32-CAM
 2.	zscilib
 -	Zephyr Scientific Library
--	Used for mathematical computation and statistical analysis
+-	Used for mathematical computation and statistical analysis, including inverse
+	kinematics solving
 3.	TensorFlow Lite Micro (TFLM)
 -	Gesture classification
 -	Used to implement gesture classification on the ESP32-CAM
@@ -334,7 +335,7 @@ The DIKW pyramid helps explain how raw sensor readings are transformed into robo
 -	BLE stack with GATT
 -	Used for low-latency IMU streaming
 
-***Other core zephyr libraries***
+**Other core ZephyrRTOS libraries and kernel features**
 
 1.	Thread Priorities and Preemption
 -	Deterministic scheduling with priority inheritance
