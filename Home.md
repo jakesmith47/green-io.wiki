@@ -317,10 +317,7 @@ The DIKW pyramid helps explain how raw sensor readings are transformed into robo
 
 | Team Member | Role |
 |---|---|
-| Jake | - Web Dashboard 
-- Accelerometer Device
-- Integration and Testing
-- Base Device -> GUI|
+| Jake | <ul><li>Web Dashboard</li><li>Accelerometer Device</li><li>Integration and Testing</li><li>Base Device -> GUI</li></ul>|
 | Jed | - Base Device -> Servo
 - ESP32 Camera Module Driver
 - Kalman Filtering
