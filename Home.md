@@ -315,7 +315,19 @@ The DIKW pyramid helps explain how raw sensor readings are transformed into robo
 ## Project Management
 <img width="840" height="438" alt="image" src="https://github.com/user-attachments/assets/0f53a7ec-1134-4815-aa24-9da17fa22ba2" />
 
-
+| Team Member | Role |
+|---|---|
+| Jake | - Web Dashboard 
+- Accelerometer Device
+- Integration and Testing
+- Base Device -> GUI|
+| Jed | - Base Device -> Servo
+- ESP32 Camera Module Driver
+- Kalman Filtering
+- Integration and Testing|
+| Nick | - Servo Control
+- Integrate Filtered Output
+- Integration and Testing|
 ## RTOS Advanced Libraries
 1.	Thread Priorities and Preemption
 -	Deterministic scheduling with priority inheritance
