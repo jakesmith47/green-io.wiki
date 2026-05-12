@@ -321,6 +321,21 @@ The DIKW pyramid helps explain how raw sensor readings are transformed into robo
 | Jed | <ul><li>Base Device -> Servo</li><li>ESP32 Camera Module Driver</li><li>Kalman Filtering</li><li>Integration and Testing</li></ul>|
 | Nick | <ul><li>Servo Control</li><li>Integrate Filtered Output</li><li>Integration and Testing</li>|
 ## RTOS Advanced Libraries
+1.	ESP-WHO Vision Framework
+-	Espressif's vision framework
+-	Used for image capture and processing with the ESP32-CAM
+2.	zscilib
+-	Zephyr Scientific Library
+-	Used for mathematical computation and statistical analysis
+3.	TensorFlow Lite Micro (TFLM)
+-	Gesture classification
+-	Used to implement gesture classification on the ESP32-CAM
+4.	Bluetooth Subsystem
+-	BLE stack with GATT
+-	Used for low-latency IMU streaming
+
+***Other core zephyr libraries***
+
 1.	Thread Priorities and Preemption
 -	Deterministic scheduling with priority inheritance
 -	Ensures Kalman filter and other crucial tasks are prioritised
@@ -351,9 +366,7 @@ The DIKW pyramid helps explain how raw sensor readings are transformed into robo
 10.	`k_timer` – High Precision Timers
 -	Software timers with callbacks
 -	Used for camera timeout detection, IMU packet timeout and Kalman prediction steps
-11.	Bluetooth Subsystem
--	BLE stack with GATT
--	Used for low-latency IMU streaming
+
 
 
 ## Team Member Roles
