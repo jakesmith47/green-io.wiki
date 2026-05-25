@@ -51,7 +51,7 @@ Week 2 focused on implementing the first functional subsystems: servo actuation,
 - Added basic acknowledgement and error handling
 
 #### Camera Tracking
-[Watch demo video](../images/IMG_1863.mov)
+[Camera Tracking Development Video](https://github.com/jakesmith47/green-io/wiki/images/IMG_1863.mov)
 - Implemented initial object/feature tracking
 - Extracted target centroid for IK input
 - Synced camera frame timestamps with base node processing loop
