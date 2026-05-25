@@ -267,4 +267,12 @@ The project includes a fully interactive visualization and control dashboard tha
 - Stable servo actuation
 - Multi-node communication
 - Sensory fusion
+
+---
+
+# Poster
+
+---
+
+# Other
 - Web dashboard integration
