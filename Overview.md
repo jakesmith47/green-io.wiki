@@ -278,4 +278,12 @@ The project includes a fully interactive visualization and control dashboard tha
 
 ## Innovation and Creativity
 - Full closed-loop vision-guided servo system
-- Real
+- Real-time IK + Kalman fusion on embedded systems
+
+## Physical Demonstration
+- Physical 2-joint robotic arm
+- Camera-tracked target demonstration
+
+## USB Interfacing
+- USB serial debugging
+- USB monitoring
