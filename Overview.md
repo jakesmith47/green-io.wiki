@@ -80,6 +80,9 @@
 
 # ZephyrRTOS Features
 
+## Overview
+The system is a distributed multi-node BLE sensor fusion platform running on XIAO BLE nRF52840 Sense boards, leveraging Zephyr's real-time kernel, driver subsystems, and Bluetooth stack.
+
 ## Kernel Features
 - Threads `k_thread` - RX, Filter, TX GUI, IMU, BLE TX
 - Message Queues `k_msgq`- For inter-thread data passing (NUS RX, GUI TX, IMU filter input)
@@ -118,3 +121,74 @@
 ---
 
 # Reliability and Robustness
+
+## Overview
+The system implements multiple layers of fault tolerance to ensure continuous operation in a distributed BLE sensor fusion environment. Key strategies include automatic reconnection, graceful degradation on transient faults, strict input validation, and thread-safe shared data access.
+
+## Automatic BLE Reconnection
+The base station implements a full recovery state machine on disconnection:
+
+- **Disconnect → clear state → rescan** happens automatically with no user intervention  
+- **Connection failure** resets context and restarts scanning  
+- **Accelerometer node** blocks its TX thread via semaphore reset, then re-enters wait loop  
+- **Stale IMU data** is purged using `k_msgq_purge()` so reconnection starts fresh  
+
+## Error Checking at System Boundaries
+
+Every hardware subsystem is validated before use:
+
+| Boundary | Check | Outcome on Failure |
+|---------|-------|--------------------|
+| IMU sensor | `device_is_ready()` | Returns `-ENODEV`, halts init |
+| Sensor config | `sensor_attr_set()` return code | Propagates error to `main()` |
+| BLE stack | `bt_enable()` return code | Logs + returns error |
+| GATT discovery | `bt_gatt_discover()` return code | Logs failure at each stage |
+| UART | `device_is_ready(uart_dev)` | Skips transmission |
+| PWM servo | `pwm_is_ready_dt()` | Returns early, no actuation |
+| PWM set | `pwm_set_pulse_dt()` return code | Logs error |
+
+## Graceful Degradation
+
+The system never crashes on transient faults — it skips and continues:
+
+| Scenario | Behaviour |
+|----------|-----------|
+| IMU fetch fails | Continue — retries next 20 ms cycle |
+| Unknown BLE message type | Logged and skipped |
+| Kalman filter: invalid `dt` | Rejected if `< 5 ms` or `> 1 s` |
+| No camera update available | Filter runs prediction-only with 50 ms sleep |
+| Servo receives invalid target | IK solver returns false; servo holds last valid position |
+| Singular covariance matrix | Skips Kalman update (prevents NaN propagation) |
+
+## Thread Safety
+
+| Mechanism | Protects | Location |
+|-----------|----------|----------|
+| `K_MUTEX_DEFINE(filter_cam_mutex)` | Camera data shared between RX and filter threads | `filter.c` |
+| `K_SEM_DEFINE(nus_connected_sem)` | Gates TX until BLE connected | `ble.c` |
+| `K_SEM_DEFINE(nus_subscribed_sem)` | Gates TX until CCCD enabled | `ble.c` |
+| Per-connection `conn_ctx_t[]` | Isolates state for concurrent BLE connections | `ble_central.c` |
+
+## Input Validation & Bounds Checking
+
+- Null pointer guards in all parsers: `if (!msg || !out) return false`
+- Message type ID validation before parsing payload
+- Buffer overflow prevention:  
+  `if (len >= NUS_RX_MAX_LEN) return -EMSGSIZE`
+- IK reachability check: rejects targets outside arm workspace
+- Joint limit enforcement: prevents servo commands exceeding safe mechanical range
+- Cosine clamping:  
+  `if (c2 > 1.0f) c2 = 1.0f` — prevents `acos()` domain error
+
+## Queue Overflow Handling
+
+- `K_NO_WAIT` puts detect full queues without blocking the producer (acceptable data loss for real-time IMU)
+- `k_msgq_purge(&imu_msgq)` on disconnect clears stale backlog
+- NUS RX queue sized at depth **20** to absorb BLE packet bursts
+- `gui_tx_send()` returns error code so callers can react to queue-full conditions
+
+## Numerical Robustness (Kalman Filter)
+
+- Initialisation guard: `if (!kf || !kf->initialised) return`
+- Timestep rejection prevents overflow and numerical instability
+- Singular matrix detection prevents divide-by-zero in covariance update
