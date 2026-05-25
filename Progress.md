@@ -51,10 +51,12 @@ Week 2 focused on implementing the first functional subsystems: servo actuation,
 - Added basic acknowledgement and error handling
 
 #### Camera Tracking
-![Camera Tracking Development Video](https://github.com/jakesmith47/green-io/wiki/images/IMG_1863.gif)
 - Implemented initial object/feature tracking
 - Extracted target centroid for IK input
 - Synced camera frame timestamps with base node processing loop
+
+![Camera Tracking Development Video](https://github.com/jakesmith47/green-io/wiki/images/IMG_1863.gif)
+
 
 ### In Progress
 - Improving tracking stability
@@ -82,12 +84,14 @@ Week 3 focused on integrating all subsystems into a unified pipeline. Communicat
 - Added smoothing to target positions before IK processing with Kalman Filtering
 
 #### System Integration
-![Kalman Filter initial testing and tunning](https://github.com/jakesmith47/green-io/wiki/images/IMG_1884.gif)
-Kalman Filter initial testing and tunning
 - Combined camera tracking → coordinate conversion → Kalman Filtering → IK → servo actuation
 - Verified end to end loop stability
 - Tuned timing parameters for responsiveness
 - Validated behaviour under rapid target movement
+
+![Kalman Filter initial testing and tunning](https://github.com/jakesmith47/green-io/wiki/images/IMG_1884.gif)
+
+Kalman Filter initial testing and tunning
 
 #### Accelerometer + Base Node
 - Integrated accelerometer data into base node
