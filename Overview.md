@@ -213,3 +213,35 @@ The system never crashes on transient faults — it skips and continues:
 - Initialisation guard: `if (!kf || !kf->initialised) return`
 - Timestep rejection prevents overflow and numerical instability
 - Singular matrix detection prevents divide-by-zero in covariance update
+
+---
+
+# Visualisation
+
+## Overview
+The project includes a fully interactive visualization and control dashboard that provides real‑time insight into system behaviour. The dashboard acts as the primary human–machine interface, enabling monitoring, debugging, and direct actuation of the robotic arm. It telemetry streams and command inputs into a unified, responsive interface.
+
+## Non-Trivial Visualisation
+- Real-time telemetry:
+  * Target coordinates
+  * IK Angles
+  * Accelerometer readings
+  * Node status
+- Graphical interface
+
+## PC -> Node Shell Commands
+| Command | Usage | Description |
+|--------|--------|-------------|
+| **tracking_start** | `tracking_start` | Starts live tracking by setting `filter_running = 1`. Prints “Live tracking started”.  |
+| **tracking_stop** | `tracking_stop` | Stops live tracking by setting `filter_running = 0`. Prints “Live tracking stopped”.  |
+| **record** | `record` | Begins a 10‑second movement recording. Resets counters, sets `recording = 1`, prints “Recording started (10s)”.  |
+| **playback** | `playback` | Stops live tracking and spawns a playback thread to replay the last recording. Prints “Playback started”.  |
+| **draw_rectangle** | `draw_rectangle [step_mm delay_ms]` | Starts a rectangle‑drawing thread. Optional parameters override default step size and delay. Prints chosen parameters.  |
+| **stop_rectangle** | `stop_rectangle` | Stops the rectangle‑drawing thread by clearing `rect_running`. Prints “Stopping rectangle drawing…”.  |
+| **low_power_on** | `low_power_on` | Enables low‑power mode: slows BLE advertising and IMU sampling. Prints “Low power mode enabled”.  |
+| **low_power_off** | `low_power_off` | Disables low‑power mode: restores normal BLE advertising and IMU sampling. Prints “Low power mode disabled”.  |
+| **toggle_watchdog_print** | `toggle_watchdog_print` | Toggles periodic watchdog debug printing. Prints new state (`0` or `1`).  |
+| **pause_gui** | `pause_gui` | Disables GUI updates by setting `gui_enabled = 0`. Prints “Pausing GUI thread…”.  |
+| **resume_gui** | `resume_gui` | Re‑enables GUI updates by setting `gui_enabled = 1`. Prints “Resuming GUI thread…”.  |
+| **set_led** | `set_led <on|off>` | Sends BLE command to toggle the camera LED. Validates input and prints resulting LED state.  |
+
