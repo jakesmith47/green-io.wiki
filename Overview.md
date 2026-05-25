@@ -109,9 +109,6 @@ The system is a distributed multi-node BLE sensor fusion platform running on XIA
 |---------|--------|
 | Static Stack Allocation | `K_THREAD_STACK_DEFINE()` — 1–4KB per thread, ~12KB total |
 | Heap Pool | `CONFIG_HEAP_MEM_POOL_SIZE=32768` (32KB) |
-| Low-pass Filtering | EMA velocity filter (α=0.05) for noise rejection |
-| Cascaded PID | Inner loop at 1ms, outer loop at 5ms — single thread, zero scheduling overhead |
-| Velocity Feedforward | Cubic trajectory pre-computes velocity to reduce PID tracking error |
 
 ## Advanced Libraries
 | Subsystem | Config / APIs |
