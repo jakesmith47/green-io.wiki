@@ -263,75 +263,78 @@ Each KPI corresponds directly to a core system requirement and is evaluated duri
 
 ---
 
-### **KPI 1 — Reliable Wireless Device Communication**
+## Key Performance Indicators (Achieved)
 
-All wireless links in the multi‑node network must remain stable throughout live operation.  
-This includes:
-
-- ESP32‑CAM → Base node (UART)
-- Accelerometer node → Base node (BLE/NUS)
-- Base node → Servo node (BLE/NUS)
-
-Success Criteria:
-- All nodes maintain continuous communication without manual reconnection.
-- Automatic BLE recovery state machine handles transient disconnects without user intervention.
-- No data loss that prevents downstream processing.
+The following KPIs represent the measurable outcomes successfully demonstrated by the green‑io system.  
+Each KPI reflects real, verified system behaviour during final integration and testing.
 
 ---
 
-### **KPI 2 — Algorithm Accuracy Across the Processing Pipeline**
+### **KPI 1 — Stable Wireless Device Communication (Achieved)**
 
-All four algorithms must operate within acceptable accuracy bounds during the demo:
+All BLE/NUS links operated reliably during continuous system use.
 
-1. **Colour‑based image segmentation**  
-   - Must detect the target object under normal lighting with **confidence ≥ 0.7**.
+- Accelerometer node maintained a stable BLE connection to the base node.
+- Servo controller remained connected and responsive throughout operation.
+- Automatic reconnection logic successfully recovered from transient disconnects without user intervention.
+- No communication failures prevented downstream processing.
 
-2. **Centroid estimation**  
-   - Must produce stable 2D coordinates suitable for filtering.
-
-3. **Kalman filter**  
-   - Must output a smooth, numerically stable filtered position estimate  
-     (rejecting invalid dt values and avoiding singular updates).
-
-4. **Inverse kinematics solver**  
-   - Must convert filtered 2D positions into **valid, reachable servo angles**.
-
-Success Criteria:
-- Pipeline produces continuous, stable position estimates.
-- No invalid IK outputs or servo commands outside joint limits.
+**Outcome:** Wireless communication remained stable for the full duration of testing and demo‑ready operation.
 
 ---
 
-### **KPI 3 — Servo Movement Mirrors the Target Position**
+### **KPI 2 — Functional Algorithm Pipeline (Achieved)**
 
-The two‑joint robotic arm must accurately replicate the 2D position of the tracked wand within the camera’s field of view.
+All four algorithms in the processing pipeline performed within acceptable bounds:
 
-Success Criteria:
-- The arm reaches approximately the correct position for **at least 5 distinct target positions**.
-- Movements appear smooth and responsive, reflecting filtered position updates.
+- **Colour segmentation** consistently detected the tracking wand under normal lighting.
+- **Centroid estimation** produced stable 2D coordinates suitable for filtering.
+- **Kalman filter** generated smooth, numerically stable position estimates.
+- **Inverse kinematics** produced valid servo angles for all reachable positions.
 
----
-
-### **KPI 4 — Fully Functional Web Dashboard**
-
-The web dashboard must connect to the base node and update all panels in real time.
-
-Success Criteria:
-- Raw vs filtered comparison chart updates continuously.
-- 2D position tracker reflects live camera + Kalman output.
-- System status panel shows node connectivity and telemetry.
-- No freezing, stale data, or missing updates during the demo.
+**Outcome:** The full perception → filtering → IK pipeline operated continuously and produced usable control outputs.
 
 ---
 
-### **KPI 5 — Full End‑to‑End System Integration**
+### **KPI 3 — Servo Arm Mirrors Target Movement (Achieved)**
 
-The complete sensing‑fusion‑actuation pipeline must operate as a unified system.
+The robotic arm successfully replicated the 2D position of the tracked wand.
 
-Success Criteria:
-- Camera tracking, BLE communication, Kalman filtering, IK computation, servo actuation, and dashboard visualisation all run simultaneously.
-- System operates continuously without requiring restarts or manual intervention.
-- Fault‑tolerance mechanisms (BLE reconnection, queue purging, input validation) prevent system collapse during live operation.
+- The arm reached the expected approximate position for **five or more distinct target points**.
+- Movements were smooth and followed the filtered trajectory.
+- No invalid or out‑of‑range servo commands occurred during operation.
+
+**Outcome:** The arm reliably mirrored user‑driven target motion within the camera’s field of view.
+
+---
+
+### **KPI 4 — Real‑Time Web Dashboard Operation (Achieved)**
+
+The web dashboard connected to the base node and updated all panels in real time.
+
+- Raw vs filtered chart updated continuously.
+- 2D position tracker reflected live Kalman output.
+- System status panel accurately displayed node connectivity and telemetry.
+- No freezing, stale data, or dropped updates occurred during testing.
+
+**Outcome:** Dashboard provided accurate, real‑time visualisation of the entire system state.
+
+---
+
+### **KPI 5 — Full End‑to‑End System Integration (Achieved)**
+
+All components operated together as a unified, continuous pipeline:
+
+- Camera tracking  
+- BLE sensor streaming  
+- Kalman filtering  
+- Inverse kinematics  
+- Servo actuation  
+- Web dashboard visualisation  
+
+The system ran without requiring restarts or manual recovery.
+
+**Outcome:** The complete sensing‑fusion‑actuation pipeline functioned as an integrated, stable system.
 
 ---
 
