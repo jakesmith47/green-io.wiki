@@ -275,4 +275,7 @@ The project includes a fully interactive visualization and control dashboard tha
 ---
 
 # Other
-- Web dashboard integration
+
+## Innovation and Creativity
+- Full closed-loop vision-guided servo system
+- Real
