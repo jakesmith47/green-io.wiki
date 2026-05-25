@@ -37,6 +37,8 @@ Week 2 focused on implementing the first functional subsystems: servo actuation,
 
 ![Robot arm range of motion](https://github.com/jakesmith47/green-io/wiki/images/robot-rom.png)
 
+In the above graph, the red outline shows the reach of the robot arm. The green rectangle shows the area that the camera space will be mapped to.
+
 #### Inverse Kinematics (2 Joint System)
 - Wrote IK solver for planar 2 link arm
 - Converted target (x, z) coordinates into joint angles (θ₁, θ₂)
