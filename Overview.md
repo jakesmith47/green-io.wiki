@@ -127,10 +127,12 @@ The system is a distributed multi-node BLE sensor fusion platform running on XIA
 ## Low Power Considerations
 | Feature | Detail |
 |---------|--------|
+| Low Power Mode | Shell command to go into a Low Power Mode with decreased BLE advertising speeds and pauses in update loops|
 | Sleep-state pinctrl | `&pwm0_sleep` with `low-power-enable` in device tree overlay |
 | Time-gated sampling | `sys_timepoint_calc()` minimises CPU wake-ups at exact 20ms intervals |
 | Semaphore-gated TX | BLE TX thread blocks until connection + subscription confirmed |
 | Single BLE connection | Accelerometer uses `CONFIG_BT_MAX_CONN=1` to minimise radio overhead |
+
 
 ---
 
