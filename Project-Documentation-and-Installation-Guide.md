@@ -78,3 +78,110 @@ Converts fused coordinates into servo angles and actuates the arm.
 ```bash
 git clone <your-repo-url>
 cd Final-Project
+
+## 5.2. Install Zephyr SDK
+Ensure Zephyr SDK + toolchains are installed and available in PATH.
+```bash
+west update
+west zephyr-export
+
+## 5.3. Build Each Node
+
+### Camera Node (ESP32-CAM)
+Install ESP32 toolchain (ESP-IDF)
+
+Flash camera firmware:
+```bash
+idf.py build flash
+
+### Base Node (Zephyr)
+```bash
+west build -b xiao_ble/nrf52840/sense -d base/build base
+west flash
+
+### Servo Node (Zephyr)
+```bash
+west build -b xiao_ble/nrf52840/sense -d servo/build servo
+west flash
+
+---
+
+# 6. Node Configuration
+
+## 6.1. Base Node
+The base node runs:
+- 5 threads (RX, Filter, TX, GUI, IMU)
+- Kalman filter with numerical guards
+- BLE reconnection state machine for robustness
+
+## 6.2. Servo Node
+- Receives joint angles via NUS
+- Uses PWM for servo control (20ms period)
+- Enforces joint limits + IK reachability checks
+
+## 6.3. Camera Node
+- Performs centroid extraction
+- Sends coordinates via UART to Base Node
+
+---
+
+# 7. Running the System
+
+## 7.1. Start the Base Node
+The base node automatically:
+- Enable BLE
+- Scans for servo node
+- Connects + subscribes to NUS
+- Start IMU sampling at 20ms intervals
+
+## 7.2. Start the Camera Node
+- Power ESP32-CAM
+- Ensure UART connection to base node established
+- Confirm camera tracking output appears in logs
+
+## 7.3. Start the Servo Node
+- Power servos
+- Confirm NUS connection established
+
+---
+
+# 8. Shell Commands (Runtime Control)
+
+The base node exposes a set of shell commands for debugging, testing, and controlling system behaviour at runtime.
+
+| Command | Description |
+|--------|-------------|
+| `tracking_start` | Enables live tracking (`filter_running = 1`). |
+| `tracking_stop` | Disables tracking. |
+| `record` | Starts a 10‑second movement recording. |
+| `playback` | Replays the last recorded movement. |
+| `draw_rectangle [step_delay]` | Starts the rectangle‑drawing thread with optional step delay. |
+| `stop_rectangle` | Stops the rectangle‑drawing thread. |
+| `low_power_on` / `low_power_off` | Toggles low‑power mode. |
+| `toggle_watchdog_print` | Enables/disables watchdog debug output. |
+| `pause_gui` / `resume_gui` | Pauses or resumes GUI telemetry updates. |
+
+---
+
+# 9. Troubleshooting
+
+## BLE Not Connecting
+- Ensure the servo node is powered.  
+- The base node automatically rescans and reconnects on failure.  
+- Check that NUS service is enabled and advertising.  
+
+## IMU Data Stale
+- Base node purges the IMU message queue on reconnect.  
+- Ensure IMU sampling thread is running (20 ms interval).  
+
+## Servo Not Moving
+- Verify PWM device readiness (`pwm_is_ready_dt`).  
+- Check joint limit enforcement in the IK solver.  
+- Ensure servo power supply (5–6 V) is stable.  
+
+## Filter Unstable
+- Invalid `dt` values (`< 5 ms` or `> 1 s`) are automatically rejected.  
+- Ensure camera timestamps are being received.  
+- Check for stale camera frames (prediction‑only mode may be active).  
+
+---
