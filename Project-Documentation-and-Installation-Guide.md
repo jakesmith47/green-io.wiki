@@ -56,6 +56,10 @@ Converts fused coordinates into servo angles and actuates the arm.
 ## Actuators
 - MG996R servos (2‑joint arm)
 
+## 3D Printed Components
+- [Arm_Base.stp](https://github.com/<USER>/<REPO>/blob/main/assets/3d/Arm_Base.stp)
+- [Servo_Mount.stl](https://github.com/<USER>/<REPO>/blob/main/assets/3d/Servo_Mount.stl)
+
 ## Other
 - USB cables  
 - 5–6 V servo power supply  
