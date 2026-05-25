@@ -93,6 +93,7 @@ Install ESP32 toolchain (ESP-IDF)
 Flash camera firmware:
 ```bash
 idf.py build flash
+```
 
 ### Base Node (Zephyr)
 ```bash
