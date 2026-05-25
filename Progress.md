@@ -35,6 +35,8 @@ Week 2 focused on implementing the first functional subsystems: servo actuation,
 - Added angle clamping and safety limits
 - Mapped servo angles to physical joint ranges
 
+![Robot arm range of motion](https://github.com/jakesmith47/green-io/wiki/images/robot-rom.png)
+
 #### Inverse Kinematics (2 Joint System)
 - Wrote IK solver for planar 2 link arm
 - Converted target (x, z) coordinates into joint angles (θ₁, θ₂)
