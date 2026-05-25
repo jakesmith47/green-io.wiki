@@ -14,6 +14,9 @@
 
 # Physical Sensors and Actuators
 
+## Overview
+The system integrates multiple physical sensors and actuators to enable real‑time tracking, motion estimation, and closed‑loop control. These components form the foundation of the project’s sensing‑fusion‑actuation pipeline.
+
 ## Physical Sensors used
 - 6 DOF IMU accelerometer and gryo
   * Provides orientation and motion data
@@ -35,6 +38,9 @@
 
 # Networking
 
+## Overview
+The project uses a distributed multi‑node architecture built on both Bluetooth and Wi‑Fi communication. Each node has a clearly defined role, and the networking layer ensures low‑latency, fault‑tolerant data exchange between sensing, computation, and actuation components. The system supports both node‑to‑node and node‑to‑PC communication, enabling real‑time visualization and 
+
 ## Network nodes
 - Camera node (ESP32-CAM) - for tracking motion and converting into fixed-frame coordinate data
 - Base node (Zephyr device) - data fusion with Kalman filtering to smooth camera data and deliver to servo node
@@ -55,6 +61,9 @@
 ---
 
 # Techniques and Methods
+
+## Overview
+This project integrates multiple advanced techniques from embedded systems, sensing, and distributed IoT architectures. The system combines real‑time tracking, multi‑sensor fusion, synchronized multi‑node communication, and web‑based visualization into a cohesive, fault‑tolerant platform. The following sections summarise the key methods used and how they contribute to system performance and reliability.
 
 ## Localisation and Tracking
 - Camera performs object tracking
