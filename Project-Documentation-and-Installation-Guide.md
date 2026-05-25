@@ -47,7 +47,7 @@ Converts fused coordinates into servo angles and actuates the arm.
 # 3. Hardware Requirements
 
 ## Microcontrollers
-- 2 × XIAO BLE nRF52840 Sense boards (Base + Servo)  
+- 3 × XIAO BLE nRF52840 Sense boards (Base + Servo + Tracked)  
 - 1 × ESP32‑CAM module  
 
 ## Sensors
