@@ -84,39 +84,51 @@
 The system is a distributed multi-node BLE sensor fusion platform running on XIAO BLE nRF52840 Sense boards, leveraging Zephyr's real-time kernel, driver subsystems, and Bluetooth stack.
 
 ## Kernel Features
-- Threads `k_thread` - RX, Filter, TX GUI, IMU, BLE TX
-- Message Queues `k_msgq`- For inter-thread data passing (NUS RX, GUI TX, IMU filter input)
-- Semaphores `k_sem` - IMU ready, NUS connected and NUS subscribed
-- Mutexes `k_mutex` - Protects camera data access
-- Sleep/Timing `k_sleep`, `k_uptime` - Thread delays and timestamps
-- Precise Timepoints `sys_timepoint_calc` - Exact IMU sampling intervals
-- Scheduling `k_yield` - Cooperative scheduling with priority-based preemption
+| Feature | API | Usage |
+|---------|-----|-------|
+| Threads | `k_thread_create()`, `K_THREAD_DEFINE()` | 5 threads: RX, Filter, TX GUI, IMU, BLE TX |
+| Message Queues | `K_MSGQ_DEFINE()`, `k_msgq_put/get/purge()` | 3 queues for thread-safe inter-thread data passing |
+| Semaphores | `K_SEM_DEFINE()`, `k_sem_give/take/reset()` | 3 semaphores: IMU ready, NUS connected, NUS subscribed |
+| Mutexes | `K_MUTEX_DEFINE()`, `k_mutex_lock/unlock()` | Protects shared camera data between RX and filter threads |
+| Timers | `K_TIMER_DEFINE()` | Servo slew-rate control at 20ms period |
+| Precise Timepoints | `sys_timepoint_calc()`, `sys_timepoint_timeout()` | Drift-free 20ms IMU sampling intervals |
+| Scheduling | `k_yield()`, priority levels 2–7 | Priority-based preemptive scheduling |
+| State Machine Framework | `smf_set_initial()`, `smf_run_state()`, `SMF_CREATE_STATE()` | Arm motion sequencing FSM |
 
 ## Memory / Performance
-- Stack Allocation `K_THREAD_STACK_DEFINE`
-- Heap Pool `CONFIG_HEAP_MEM_POOL_SIZE`
-- Zero-copy messaging `memcpy`
-- Newlib C
+| Feature | Detail |
+|---------|--------|
+| Static Stack Allocation | `K_THREAD_STACK_DEFINE()` — 1–4KB per thread, ~12KB total |
+| Heap Pool | `CONFIG_HEAP_MEM_POOL_SIZE=32768` (32KB) |
+| Low-pass Filtering | EMA velocity filter (α=0.05) for noise rejection |
+| Cascaded PID | Inner loop at 1ms, outer loop at 5ms — single thread, zero scheduling overhead |
+| Velocity Feedforward | Cubic trajectory pre-computes velocity to reduce PID tracking error |
 
 ## Advanced Libraries
-- Bluetooth LE - Full stack: Central + peripheral + observer, GATT client, NUS service
-- BLE Advertising
-- BLE GATT Discovery
-- Nordic UART Service
-- Sensor Framework `CONFIG_SENSOR`
-- Sensor APIs
-- PWM
-- UART
-- I2C
-- SPI
-- Logging
+| Subsystem | Config / APIs |
+|-----------|---------------|
+| **Bluetooth LE** | Central + Peripheral + Observer; GATT client; NUS service |
+| **NUS (Nordic UART)** | `CONFIG_BT_ZEPHYR_NUS=y`, `bt_nus_send()`, `bt_nus_cb_register()` |
+| **Sensor Framework** | `CONFIG_SENSOR=y`, LSM6DSL driver with global thread trigger |
+| **PWM** | `pwm_set_pulse_dt()`, `PWM_DT_SPEC_GET()` — motors and servos |
+| **GPIO** | `gpio_pin_set_dt()`, `gpio_pin_configure_dt()` — H-bridge direction control |
+| **Input Subsystem** | `INPUT_CALLBACK_DEFINE()` — quadrature encoder events |
+| **UART** | `CONFIG_UART_INTERRUPT_DRIVEN=y`, `uart_poll_out()` — GUI data stream |
+| **I2C / SPI** | `CONFIG_I2C=y`, `CONFIG_SPI=y` — sensor bus interfaces |
+| **Shell** | `SHELL_CMD_ARG_REGISTER()` — runtime tuning and diagnostics |
+| **Logging** | `LOG_MODULE_REGISTER()`, `LOG_INF/ERR/DBG()` |
+| **Device Tree** | Custom bindings (`pwm-servo.yaml`), board overlays, `DT_ALIAS()`, `DT_NODELABEL()` |
+
 
 ## Low Power Considerations
-- Sleep-state pinctrl `low-power-enable`
-- Time-gated sampling - ensures minimal CPU usage
-- Semaphore-gated TX - BLE TX thread blocks until connection + subscription, avoids idle processing
-- Yielding on no-op - Filter thread yields when no camera update needed
-- Single BLE connection mode - Accelerometer node minimises radio overhead by preventing excessive connections
+| Feature | Detail |
+|---------|--------|
+| Sleep-state pinctrl | `&pwm0_sleep` with `low-power-enable` in device tree overlay |
+| Time-gated sampling | `sys_timepoint_calc()` minimises CPU wake-ups at exact 20ms intervals |
+| Semaphore-gated TX | BLE TX thread blocks until connection + subscription confirmed |
+| Active braking | `motor_brake()` shorts H-bridge at 20% duty — reduces current vs full-duty hold |
+| Stall detection | Zeros velocity estimate after 50ms of no encoder edges — prevents integrator windup |
+| Single BLE connection | Accelerometer uses `CONFIG_BT_MAX_CONN=1` to minimise radio overhead |
 
 ---
 
