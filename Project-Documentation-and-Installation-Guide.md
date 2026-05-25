@@ -78,12 +78,14 @@ Converts fused coordinates into servo angles and actuates the arm.
 ```bash
 git clone <your-repo-url>
 cd Final-Project
+```
 
 ## 5.2. Install Zephyr SDK
 Ensure Zephyr SDK + toolchains are installed and available in PATH.
 ```bash
 west update
 west zephyr-export
+```
 
 ## 5.3. Build Each Node
 
@@ -99,11 +101,13 @@ idf.py build flash
 ```bash
 west build -b xiao_ble/nrf52840/sense -d base/build base
 west flash
+```
 
 ### Servo Node (Zephyr)
 ```bash
 west build -b xiao_ble/nrf52840/sense -d servo/build servo
 west flash
+```
 
 ---
 
