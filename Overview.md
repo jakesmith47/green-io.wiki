@@ -258,10 +258,80 @@ The project includes a fully interactive visualization and control dashboard tha
 - Evidence of week-by-week progress
 
 ## Project KPIs Achieved
-- Real-time tracking
-- Stable servo actuation
-- Multi-node communication
-- Sensory fusion
+The following KPIs define the measurable success criteria for the green‑io project.  
+Each KPI corresponds directly to a core system requirement and is evaluated during the final demonstration.
+
+---
+
+### **KPI 1 — Reliable Wireless Device Communication**
+
+All wireless links in the multi‑node network must remain stable throughout live operation.  
+This includes:
+
+- ESP32‑CAM → Base node (UART)
+- Accelerometer node → Base node (BLE/NUS)
+- Base node → Servo node (BLE/NUS)
+
+Success Criteria:
+- All nodes maintain continuous communication without manual reconnection.
+- Automatic BLE recovery state machine handles transient disconnects without user intervention.
+- No data loss that prevents downstream processing.
+
+---
+
+### **KPI 2 — Algorithm Accuracy Across the Processing Pipeline**
+
+All four algorithms must operate within acceptable accuracy bounds during the demo:
+
+1. **Colour‑based image segmentation**  
+   - Must detect the target object under normal lighting with **confidence ≥ 0.7**.
+
+2. **Centroid estimation**  
+   - Must produce stable 2D coordinates suitable for filtering.
+
+3. **Kalman filter**  
+   - Must output a smooth, numerically stable filtered position estimate  
+     (rejecting invalid dt values and avoiding singular updates).
+
+4. **Inverse kinematics solver**  
+   - Must convert filtered 2D positions into **valid, reachable servo angles**.
+
+Success Criteria:
+- Pipeline produces continuous, stable position estimates.
+- No invalid IK outputs or servo commands outside joint limits.
+
+---
+
+### **KPI 3 — Servo Movement Mirrors the Target Position**
+
+The two‑joint robotic arm must accurately replicate the 2D position of the tracked wand within the camera’s field of view.
+
+Success Criteria:
+- The arm reaches approximately the correct position for **at least 5 distinct target positions**.
+- Movements appear smooth and responsive, reflecting filtered position updates.
+
+---
+
+### **KPI 4 — Fully Functional Web Dashboard**
+
+The web dashboard must connect to the base node and update all panels in real time.
+
+Success Criteria:
+- Raw vs filtered comparison chart updates continuously.
+- 2D position tracker reflects live camera + Kalman output.
+- System status panel shows node connectivity and telemetry.
+- No freezing, stale data, or missing updates during the demo.
+
+---
+
+### **KPI 5 — Full End‑to‑End System Integration**
+
+The complete sensing‑fusion‑actuation pipeline must operate as a unified system.
+
+Success Criteria:
+- Camera tracking, BLE communication, Kalman filtering, IK computation, servo actuation, and dashboard visualisation all run simultaneously.
+- System operates continuously without requiring restarts or manual intervention.
+- Fault‑tolerance mechanisms (BLE reconnection, queue purging, input validation) prevent system collapse during live operation.
 
 ---
 
