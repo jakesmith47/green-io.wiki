@@ -245,3 +245,26 @@ The project includes a fully interactive visualization and control dashboard tha
 | **resume_gui** | `resume_gui` | Re‑enables GUI updates by setting `gui_enabled = 1`. Prints “Resuming GUI thread…”.  |
 | **set_led** | `set_led <on|off>` | Sends BLE command to toggle the camera LED. Validates input and prints resulting LED state.  |
 
+---
+
+# Key Performance Indicators
+
+## Documentation
+- Full GitHub Wiki with:
+  * Progress logs
+  * Subsystem breakdowns
+  * Architecture diagrams
+  * Installation instructions
+  * Usage instructions
+
+## Git Commit History
+- Frequent commits showing incremental development
+- Clear commit messages
+- Evidence of week-by-week progress
+
+## Project KPIs Achieved
+- Real-time tracking
+- Stable servo actuation
+- Multi-node communication
+- Sensory fusion
+- Web dashboard integration
