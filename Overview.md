@@ -7,8 +7,8 @@
 - [Reliability and Robustness](#reliability-and-robustness)
 - [Visualisation](#visualisation)
 - [Key Performance Indicators (KPI)](#key-performance-indicators)
-- [Poster] (#poster)
-- [Other] (#other)
+- [Poster](#poster)
+- [Other](#other)
 
 ---
 
