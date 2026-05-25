@@ -132,8 +132,6 @@ The system is a distributed multi-node BLE sensor fusion platform running on XIA
 | Sleep-state pinctrl | `&pwm0_sleep` with `low-power-enable` in device tree overlay |
 | Time-gated sampling | `sys_timepoint_calc()` minimises CPU wake-ups at exact 20ms intervals |
 | Semaphore-gated TX | BLE TX thread blocks until connection + subscription confirmed |
-| Active braking | `motor_brake()` shorts H-bridge at 20% duty — reduces current vs full-duty hold |
-| Stall detection | Zeros velocity estimate after 50ms of no encoder edges — prevents integrator windup |
 | Single BLE connection | Accelerometer uses `CONFIG_BT_MAX_CONN=1` to minimise radio overhead |
 
 ---
