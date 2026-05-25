@@ -116,9 +116,7 @@ The system is a distributed multi-node BLE sensor fusion platform running on XIA
 | **Bluetooth LE** | Central + Peripheral + Observer; GATT client; NUS service |
 | **NUS (Nordic UART)** | `CONFIG_BT_ZEPHYR_NUS=y`, `bt_nus_send()`, `bt_nus_cb_register()` |
 | **Sensor Framework** | `CONFIG_SENSOR=y`, LSM6DSL driver with global thread trigger |
-| **PWM** | `pwm_set_pulse_dt()`, `PWM_DT_SPEC_GET()` — motors and servos |
-| **GPIO** | `gpio_pin_set_dt()`, `gpio_pin_configure_dt()` — H-bridge direction control |
-| **Input Subsystem** | `INPUT_CALLBACK_DEFINE()` — quadrature encoder events |
+| **PWM** | `pwm_set_pulse_dt()`, `PWM_DT_SPEC_GET()` — servo motors |
 | **UART** | `CONFIG_UART_INTERRUPT_DRIVEN=y`, `uart_poll_out()` — GUI data stream |
 | **I2C / SPI** | `CONFIG_I2C=y`, `CONFIG_SPI=y` — sensor bus interfaces |
 | **Shell** | `SHELL_CMD_ARG_REGISTER()` — runtime tuning and diagnostics |
