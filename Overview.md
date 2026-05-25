@@ -236,7 +236,7 @@ The project includes a fully interactive visualization and control dashboard tha
 | **toggle_watchdog_print** | `toggle_watchdog_print` | Toggles periodic watchdog debug printing. Prints new state (`0` or `1`).  |
 | **pause_gui** | `pause_gui` | Disables GUI updates by setting `gui_enabled = 0`. Prints “Pausing GUI thread…”.  |
 | **resume_gui** | `resume_gui` | Re‑enables GUI updates by setting `gui_enabled = 1`. Prints “Resuming GUI thread…”.  |
-| **set_led** | `set_led <on|off>` | Sends BLE command to toggle the camera LED. Validates input and prints resulting LED state.  |
+| **set_led** | `set_led <on/off>` | Sends BLE command to toggle the camera LED. Validates input and prints resulting LED state.  |
 
 ---
 
