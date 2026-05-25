@@ -82,6 +82,8 @@ Week 3 focused on integrating all subsystems into a unified pipeline. Communicat
 - Added smoothing to target positions before IK processing with Kalman Filtering
 
 #### System Integration
+![Kalman Filter initial testing and tunning](https://github.com/jakesmith47/green-io/wiki/images/IMG_1884.gif)
+Kalman Filter initial testing and tunning
 - Combined camera tracking → coordinate conversion → Kalman Filtering → IK → servo actuation
 - Verified end to end loop stability
 - Tuned timing parameters for responsiveness
