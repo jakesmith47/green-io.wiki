@@ -57,7 +57,7 @@ Converts fused coordinates into servo angles and actuates the arm.
 - MG996R servos (2‑joint arm)
 
 ## 3D Printed Components
-- [Project Base.stl](https://github.com/jakesmith47/green-io/wiki/parts/Project_Base_1x.stl)
+- ![Project Base.stl](https://github.com/jakesmith47/green-io/wiki/parts/Project_Base_1x.stl)
 - [Buck Converters Mount.stp](https://github.com/jakesmith47/green-io/wiki/parts/buck_converters_mount.stp)
 - [Camera stand.stp](https://github.com/jakesmith47/green-io/wiki/parts/camera_stand.stp)
 - [Camera Cover with Flash.stp](https://github.com/jakesmith47/green-io/wiki/parts/CameraCover_withFlash.stp)
