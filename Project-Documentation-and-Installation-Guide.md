@@ -80,7 +80,7 @@ Converts fused coordinates into servo angles and actuates the arm.
 
 ## 5.1. Clone the Repository
 ```bash
-git clone <your-repo-url>
+git clone git@csse4011-gitea.zones.eait.uq.edu.au:s4743459/Final-Project.git
 cd Final-Project
 ```
 
@@ -113,6 +113,12 @@ west build -b xiao_ble/nrf52840/sense -d servo/build servo
 west flash
 ```
 
+### Tracked Node (Zephyr)
+```bash
+west build -b xiao_ble/nrf52840/sense -d Accelerometer/build Accelerometer
+west flash
+```
+
 ---
 
 # 6. Node Configuration
@@ -131,6 +137,10 @@ The base node runs:
 ## 6.3. Camera Node
 - Performs centroid extraction
 - Sends coordinates via UART to Base Node
+
+## 6.4. Tracked Node
+- Receives tracking input from IMU
+- Sends motion data to base node for filtering
 
 ---
 
@@ -151,6 +161,10 @@ The base node automatically:
 ## 7.3. Start the Servo Node
 - Power servos
 - Confirm NUS connection established
+
+## 7.4. Start the Tracked Node
+- Connects to BLE
+- Stars receiving IMU data
 
 ---
 
