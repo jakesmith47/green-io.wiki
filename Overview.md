@@ -103,6 +103,7 @@ The system is a distributed multi-node BLE sensor fusion platform running on XIA
 | Precise Timepoints | `sys_timepoint_calc()`, `sys_timepoint_timeout()` | Drift-free 20ms IMU sampling intervals |
 | Scheduling | `k_yield()`, priority levels 2–7 | Priority-based preemptive scheduling |
 | Atomics| `atomic_t` | Atomic variables for thread safe operations|
+| Watchdog Timer | `CONFIG_WATCHDOG=y` | System uses hardware watchdog timers to guarantee recovery from unexpected lockups |
 
 
 ## Memory / Performance
@@ -176,6 +177,7 @@ The system never crashes on transient faults — it skips and continues:
 | No camera update available | Filter runs prediction-only with 50 ms sleep |
 | Servo receives invalid target | IK solver returns false; servo holds last valid position |
 | Singular covariance matrix | Skips Kalman update (prevents NaN propagation) |
+| Watchdog-Based System recovery | A hardware watchdog timer provides a final layer of protection against unrecoverable faults |
 
 ## Thread Safety
 
