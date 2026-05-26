@@ -57,8 +57,10 @@ Converts fused coordinates into servo angles and actuates the arm.
 - MG996R servos (2‑joint arm)
 
 ## 3D Printed Components
-- [Arm_Base.stp](https://github.com/<USER>/<REPO>/blob/main/assets/3d/Arm_Base.stp)
-- [Servo_Mount.stl](https://github.com/<USER>/<REPO>/blob/main/assets/3d/Servo_Mount.stl)
+- [Arm_Base.stp](https://github.com/jakesmith47/green-io/wiki/parts/IMG_1884.gif)
+- [Arm_Base.stp](https://github.com/jakesmith47/green-io/wiki/parts/IMG_1884.gif)
+- [Arm_Base.stp](https://github.com/jakesmith47/green-io/wiki/parts/IMG_1884.gif)
+- [Arm_Base.stp](https://github.com/jakesmith47/green-io/wiki/parts/IMG_1884.gif)
 
 ## Other
 - USB cables  
