@@ -343,6 +343,8 @@ The system ran without requiring restarts or manual recovery.
 
 # Poster
 
+![Poster](https://github.com/jakesmith47/green-io/wiki/images/poster.png)
+
 ---
 
 # Other
