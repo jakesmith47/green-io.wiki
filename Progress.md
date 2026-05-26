@@ -245,7 +245,7 @@ Kalman Filter initial testing and tunning
 - Verified connectivity between web client and base node
 
 ### Week 3
-
+- Full integration and testing of Web socket and GUI
 
 ---
 
