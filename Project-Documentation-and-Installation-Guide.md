@@ -57,13 +57,14 @@ Converts fused coordinates into servo angles and actuates the arm.
 - MG996R servos (2‑joint arm)
 
 ## 3D Printed Components
-- [Project Base.stl](https://github.com/jakesmith47/green-io/wiki/parts/Project Base 1x.stl)
-- [Buck Converters Mount.stp](https://github.com/jakesmith47/green-io/wiki/parts/buck converters mount.stp)
+- [Project Base.stl](https://github.com/jakesmith47/green-io/wiki/parts/Project_Base_1x.stl)
+- [Buck Converters Mount.stp](https://github.com/jakesmith47/green-io/wiki/parts/buck_converters_mount.stp)
 - [Camera stand.stp](https://github.com/jakesmith47/green-io/wiki/parts/camera_stand.stp)
 - [Camera Cover with Flash.stp](https://github.com/jakesmith47/green-io/wiki/parts/CameraCover_withFlash.stp)
 - [Tracking Circle.stp](https://github.com/jakesmith47/green-io/wiki/parts/tracking-circle-v2.stp)
-- [Project Humerus.stl](https://github.com/jakesmith47/green-io/wiki/parts/Project Humerus 1x.stl)
-- [Project Radius.stl](https://github.com/jakesmith47/green-io/wiki/parts/Project Radius 1x.stl)
+- [Project Humerus.stl](https://github.com/jakesmith47/green-io/wiki/parts/Project_Humerus_1x.stl)
+- [Project Radius.stl](https://github.com/jakesmith47/green-io/wiki/parts/Project_Radius_1x.stl)
+
 
 ## Other
 - USB cables  
