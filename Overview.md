@@ -102,7 +102,8 @@ The system is a distributed multi-node BLE sensor fusion platform running on XIA
 | Timers | `K_TIMER_DEFINE()` | Servo slew-rate control at 20ms period |
 | Precise Timepoints | `sys_timepoint_calc()`, `sys_timepoint_timeout()` | Drift-free 20ms IMU sampling intervals |
 | Scheduling | `k_yield()`, priority levels 2–7 | Priority-based preemptive scheduling |
-| State Machine Framework | `smf_set_initial()`, `smf_run_state()`, `SMF_CREATE_STATE()` | Arm motion sequencing FSM |
+| Atomics| `atomic_t` | Atomic variables for thread safe operations|
+
 
 ## Memory / Performance
 | Feature | Detail |
